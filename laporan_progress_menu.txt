@@ -1,0 +1,84 @@
+Laporan Progress Penyelesaian Setiap Menu
+SI REKAP BIMBINGAN SKRIPSI
+
++------------------+-------------------------+---------------------------+-------------+-------------+
+|      Tugas       |     Deskripsi Menu      |       Fungsi Menu         |   Progres   |  Penilaian  |
+|                  |                         |      (Berfungsi/Tidak)    | Penyelesaian|    Dosen    |
+|                  |                         |                           |   5%-100%   |(tandatangan)|
++------------------+-------------------------+---------------------------+-------------+-------------+
+| Tuliskan menu-   | 1. Menu Beranda         | 1.  untuk menampilkan     |             |             |
+| menu yang akan   | 2. Menu Login           |     dashboard statistik   |             |             |
+| dikerjakan       | 3. Menu Profil          | 2.  untuk autentikasi     |             |             |
+| kelompok anda,   | 4. Menu Output          |     masuk sistem          |             |             |
+| sampai Sistem    | 5. DATA DOSEN           | 3.  untuk ubah data diri  |             |             |
+| Informasi ini    | 6. DATA MAHASISWA       | 4.  untuk keluar aplikasi |             |             |
+| selesai.         | 7. JADWAL SIDANG        | 5.  untuk kelola data     |             |             |
+|                  | 8. REKAP BIMBINGAN      |     master dosen          |             |             |
+|                  | 9. CETAK ARSIP          | 6.  untuk kelola data     |             |             |
+|                  | 10. SETUJUI JUDUL       |     master mahasiswa      |             |             |
+|                  | 11. TETAPKAN PEMBIMBING | 7.  untuk atur jadwal     |             |             |
+|                  | 12. TETAPKAN PENGUJI    |     sidang skripsi        |             |             |
+|                  | 13. MONITORING          | 8.  untuk lihat rekap     |             |             |
+|                  | 14. DAFTAR MHS BIMBINGAN|     aktivitas bimbingan   |             |             |
+|                  | 15. VALIDASI BIMBINGAN  | 9.  untuk cetak laporan   |             |             |
+|                  | 16. RIWAYAT DOSEN       |     resmi bimbingan       |             |             |
+|                  | 17. JADWAL SAYA         | 10. untuk validasi judul  |             |             |
+|                  | 18. PENGAJUAN JUDUL     |     skripsi mahasiswa     |             |             |
+|                  | 19. JADWAL & BOOKING    | 11. untuk plot pembimbing |             |             |
+|                  | 20. PENGAJUAN BIMBINGAN | 12. untuk plot penguji    |             |             |
+|                  | 21. RIWAYAT BIMBINGAN   | 13. untuk pantau progress |             |             |
+|                  | 22. STATUS KELAYAKAN    |     skripsi mahasiswa     |             |             |
+|                  |                         | 14. untuk lihat daftar    |             |             |
+|                  |                         |     mahasiswa bimbingan   |             |             |
+|                  |                         | 15. untuk validasi/ACC    |             |             |
+|                  |                         |     laporan mahasiswa     |             |             |
+|                  |                         | 16. untuk lihat log       |             |             |
+|                  |                         |     riwayat bimbingan     |             |             |
+|                  |                         | 17. untuk atur slot       |             |             |
+|                  |                         |     waktu bimbingan       |             |             |
+|                  |                         | 18. untuk ajukan judul    |             |             |
+|                  |                         |     skripsi baru          |             |             |
+|                  |                         | 19. untuk booking jadwal  |             |             |
+|                  |                         |     konsultasi dosen      |             |             |
+|                  |                         | 20. untuk upload laporan  |             |             |
+|                  |                         |     progress skripsi      |             |             |
+|                  |                         | 21. untuk pantau status   |             |             |
+|                  |                         |     ACC bimbingan         |             |             |
+|                  |                         | 22. untuk cek syarat      |             |             |
+|                  |                         |     daftar sidang         |             |             |
++------------------+-------------------------+---------------------------+-------------+-------------+
+| Progress 1       | 1. Beranda              | BERFUNGSI DENGAN BAIK     |    100%     |             |
+| (Fitur Umum)     | 2. Login                | - Dashboard menampilkan   |             |             |
+|                  | 3. Profil Saya          |   statistik sesuai role   |             |             |
+|                  | 4. Logout               | - Login & Logout aman     |             |             |
+|                  |                         | - Profil bisa diedit      |             |             |
++------------------+-------------------------+---------------------------+-------------+-------------+
+| Progress 2       | 5. Data Dosen           | BERFUNGSI DENGAN BAIK     |    100%     |             |
+| (Fitur Admin)    | 6. Data Mahasiswa       | - CRUD data dosen & mhs   |             |             |
+|                  | 7. Penjadwalan Sidang   |   lancar                  |             |             |
+|                  | 8. Rekap Bimbingan      | - Jadwal sidang tersimpan |             |             |
+|                  | 9. Cetak & Arsip        | - Print laporan berhasil  |             |             |
++------------------+-------------------------+---------------------------+-------------+-------------+
+| Progress 3       | 10. Persetujuan Judul   | BERFUNGSI DENGAN BAIK     |    100%     |             |
+| (Fitur Kaprodi)  | 11. Penetapan Pembimbing| - Judul bisa di-ACC/Tolak |             |             |
+|                  | 12. Penetapan Penguji   | - Plotting dosen sukses   |             |             |
+|                  | 13. Monitoring Bimbingan| - Monitoring data akurat  |             |             |
++------------------+-------------------------+---------------------------+-------------+-------------+
+| Progress 4       | 14. Daftar Mahasiswa    | BERFUNGSI DENGAN BAIK     |    100%     |             |
+| (Fitur Dosen)    | 15. Validasi Bimbingan  | - List mhs tampil sesuai  |             |             |
+|                  | 16. Riwayat Bimbingan   | - Validasi ACC/Revisi OK  |             |             |
+|                  | 17. Jadwal Saya         | - Jadwal & Mode (Online)  |             |             |
+|                  |                         |   dapat diatur            |             |             |
++------------------+-------------------------+---------------------------+-------------+-------------+
+| Progress 5       | 18. Pengajuan Judul     | BERFUNGSI DENGAN BAIK     |    100%     |             |
+| (Fitur Mahasiswa)| 19. Jadwal & Booking    | - Pengajuan judul masuk   |             |             |
+|                  | 20. Pengajuan Bimbingan | - Booking & Upload file   |             |             |
+|                  | 21. Riwayat Bimbingan   |   berjalan lancar         |             |             |
+|                  | 22. Status Kelayakan    | - Status syarat sidang    |             |             |
+|                  |                         |   terhitung otomatis      |             |             |
++------------------+-------------------------+---------------------------+-------------+-------------+
+| Laporan          | TOTAL: 22 Menu/Fitur    | SEMUA FITUR BERFUNGSI     |    100%     |             |
+| Progress Akhir   | 100% SELESAI            |                           |             |             |
++------------------+-------------------------+---------------------------+-------------+-------------+
+
+                              NILAI AKHIR:  A/B atau E

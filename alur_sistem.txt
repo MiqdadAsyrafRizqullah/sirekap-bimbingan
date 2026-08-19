@@ -1,0 +1,122 @@
+================================================================================
+                    ALUR SISTEM SI REKAP BIMBINGAN SKRIPSI
+================================================================================
+
++------+------------------------+------------+---------------------------+------------------+
+| TAHAP|       AKTIVITAS        |   AKTOR    |         HALAMAN           |  STATUS BERUBAH  |
++------+------------------------+------------+---------------------------+------------------+
+|  1   | Pengajuan Judul        | Mahasiswa  | pengajuan_judul.php       | status_judul =   |
+|      | - Isi judul skripsi    |            |                           | 'pengajuan'      |
+|      | - Isi bidang penelitian|            |                           |                  |
+|      | - Isi deskripsi        |            |                           |                  |
++------+------------------------+------------+---------------------------+------------------+
+|  2   | Persetujuan Judul      | Kaprodi    | pengajuan_judul.php       | status_judul =   |
+|      | - Review judul         |            |                           | 'disetujui' /    |
+|      | - Setujui / Tolak      |            |                           | 'ditolak'        |
++------+------------------------+------------+---------------------------+------------------+
+|  3   | Penetapan Pembimbing   | Kaprodi    | penetapan_pembimbing.php  | Buat record      |
+|      | - Pilih Pembimbing 1   |            |                           | bimbingan dengan |
+|      | - Pilih Pembimbing 2   |            |                           | status='pengajuan|
++------+------------------------+------------+---------------------------+------------------+
+|  4   | Persetujuan Bimbingan  | Kaprodi    | monitoring_bimbingan.php  | bimbingan.status |
+|      | - Setujui relasi       |            |                           | = 'disetujui'    |
+|      |   mahasiswa-dosen      |            |                           | status_skripsi = |
+|      |                        |            |                           | 'bimbingan'      |
++------+------------------------+------------+---------------------------+------------------+
+|  5   | Proses Bimbingan       | Mahasiswa  | pengajuan_bimbingan.php   | riwayat_bimbingan|
+|      | - Upload progress      |            |                           | .status =        |
+|      | - Catatan konsultasi   |            |                           | 'menunggu'       |
+|      |                        |------------|---------------------------|------------------|
+|      |                        | Dosen      | validasi_bimbingan.php    | riwayat_bimbingan|
+|      | - Validasi progress    |            |                           | .status =        |
+|      | - ACC / Revisi         |            |                           | 'disetujui'/     |
+|      |                        |            |                           | 'revisi'         |
+|      | ** Min 8x ACC untuk    |            |                           |                  |
+|      |    eligible sidang     |            |                           |                  |
++------+------------------------+------------+---------------------------+------------------+
+|  6   | Penjadwalan Sidang     | Admin      | penjadwalan_sidang.php    | Buat record      |
+|      | - Set tanggal & jam    |            |                           | sidang           |
+|      | - Set ruangan          |            |                           |                  |
++------+------------------------+------------+---------------------------+------------------+
+|  7   | Penetapan Penguji      | Kaprodi    | penetapan_penguji.php     | sidang.          |
+|      | - Pilih Penguji 1      |            |                           | dosen_penguji_   |
+|      | - Pilih Penguji 2      |            |                           | 1_id / 2_id      |
++------+------------------------+------------+---------------------------+------------------+
+|  8   | Sidang & Lulus         | Admin      | penjadwalan_sidang.php    | status_skripsi = |
+|      | - Update status selesai|            |                           | 'lulus'          |
++------+------------------------+------------+---------------------------+------------------+
+
+
+================================================================================
+                              DIAGRAM ALUR
+================================================================================
+
+  [MAHASISWA]              [KAPRODI]                [DOSEN]              [ADMIN]
+       |                       |                       |                    |
+       |  1. Ajukan Judul      |                       |                    |
+       |---------------------->|                       |                    |
+       |                       |                       |                    |
+       |                  2. Setujui Judul             |                    |
+       |<----------------------|                       |                    |
+       |                       |                       |                    |
+       |                  3. Tetapkan Pembimbing       |                    |
+       |                       |                       |                    |
+       |                  4. Setujui Bimbingan         |                    |
+       |                       |                       |                    |
+       |  5a. Upload Progress  |                       |                    |
+       |---------------------------------------------->|                    |
+       |                       |                       |                    |
+       |                       |      5b. ACC/Revisi   |                    |
+       |<----------------------------------------------|                    |
+       |                       |                       |                    |
+       |                       |                       |   6. Jadwal Sidang |
+       |                       |                       |<-------------------|
+       |                       |                       |                    |
+       |                  7. Tetapkan Penguji          |                    |
+       |                       |                       |                    |
+       |                       |                       |   8. Update Lulus  |
+       |<----------------------------------------------------------------------|
+       |                       |                       |                    |
+      [LULUS]
+
+
+================================================================================
+                          TABEL DATABASE TERKAIT
+================================================================================
+
++----------------------+----------------------------------+----------------------+
+|       TABEL          |          KOLOM PENTING           |      RELASI          |
++----------------------+----------------------------------+----------------------+
+| users                | id, username, password, role     | -> dosen.user_id     |
+|                      |                                  | -> mahasiswa.user_id |
++----------------------+----------------------------------+----------------------+
+| mahasiswa            | id, nim, nama, status_judul,     | <- bimbingan.        |
+|                      | status_skripsi, dosen_pembimbing |    mahasiswa_id      |
+|                      | _1_id, dosen_pembimbing_2_id     |                      |
++----------------------+----------------------------------+----------------------+
+| dosen                | id, nip, nama, peminatan, kuota   | <- bimbingan.        |
+|                      |                                  |    dosen_pembimbing_id
++----------------------+----------------------------------+----------------------+
+| bimbingan            | id, mahasiswa_id,                | <- riwayat_bimbingan.|
+|                      | dosen_pembimbing_id, status      |    bimbingan_id      |
++----------------------+----------------------------------+----------------------+
+| riwayat_bimbingan    | id, bimbingan_id, tanggal,       |                      |
+|                      | catatan, file_path, status       |                      |
++----------------------+----------------------------------+----------------------+
+| sidang               | id, mahasiswa_id, tanggal, jam,  |                      |
+|                      | ruangan, dosen_penguji_1_id,     |                      |
+|                      | dosen_penguji_2_id, status       |                      |
++----------------------+----------------------------------+----------------------+
+
+
+================================================================================
+                         STATUS FLOW MAHASISWA
+================================================================================
+
+  status_judul:    belum -> pengajuan -> disetujui
+                                     \-> ditolak (bisa ajukan ulang)
+
+  status_skripsi:  belum -> pengajuan_judul -> bimbingan -> sidang -> lulus
+
+
+================================================================================
